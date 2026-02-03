@@ -1,0 +1,42 @@
+body {
+    font-family: sans-serif;
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    font-size: 1.25rem;
+}
+
+input {
+    padding: 0.4rem;
+    margin-right: 0.5rem;
+    width: 200px;
+}
+
+button {
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.quitar {
+    margin-left: 0.5rem;
+    font-size: 0.85rem;
+}
+
+#vacio {
+    color: #888;
+    font-size: 0.9rem;
+}

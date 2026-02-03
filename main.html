@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tareas</title>
+    <link rel="stylessheet" href="style.css">
+   
+</head>
+<body>
+    <h1>Lista de tareas</h1>
+    <input type="text" id="tarea" placeholder="Nueva tarea">
+    <button id="btnAgregar">Agregar</button>
+    <ul id="lista"></ul>
+    <p id="vacio">No hay tareas.</p>
+
+    <script>
+        var input = document.getElementById('tarea');
+        var lista = document.getElementById('lista');
+        var vacio = document.getElementById('vacio');
+
+        document.getElementById('btnAgregar').onclick = function () {
+            var texto = input.value.trim();
+            if (!texto) return;
+            var li = document.createElement('li');
+            li.appendChild(document.createTextNode(texto + ' '));
+            var btn = document.createElement('button');
+            btn.className = 'quitar';
+            btn.textContent = 'Eliminar';
+            li.appendChild(btn);
+            lista.appendChild(li);
+            input.value = '';
+            vacio.hidden = true;
+        };
+
+        lista.onclick = function (e) {
+            if (e.target.classList.contains('quitar')) {
+                e.target.parentElement.remove();
+                if (lista.children.length === 0) vacio.hidden = false;
+            }
+        };
+
+        input.onkeydown = function (e) {
+            if (e.key === 'Enter') document.getElementById('btnAgregar').click();
+        };
+    </script>
+</body>
+</html>
